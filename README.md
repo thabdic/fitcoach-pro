@@ -10,8 +10,6 @@ A full-stack fitness coaching platform.
 > dashboard) and the Angular frontend implements auth, the role-based app shell,
 > and all role-specific feature pages. Automated tests (E2E/API) are the next step.
 >
-> 📚 See [`docs/`](docs/): [app requirements](docs/app-requirements.md) ·
-> [API contract](docs/api-contract.md) · [manual test plan](docs/manual-test-plan.md).
 
 ---
 
