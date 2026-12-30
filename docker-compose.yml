@@ -1,0 +1,42 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+    - backend
+    networks:
+      - fit-coach-network
+
+  backend:
+    build: ./backend
+    ports:
+      - "4001:4000"
+    environment:
+      PORT: 4000
+      MONGO_URI: mongodb://database:27017/fitcoach_pro
+      JWT_SECRET: ${JWT_SECRET:?}
+      CORS_ORIGIN: http://localhost:3000
+
+    depends_on:
+      - database
+    networks:
+      - fit-coach-network
+    
+  database:
+    image: mongo:7
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - fit-coach-network
+
+
+
+volumes:
+  mongodata:
+
+networks:
+  fit-coach-network:
+    driver: bridge
